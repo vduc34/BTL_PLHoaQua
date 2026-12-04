@@ -118,5 +118,77 @@
     "shelf_life": "0 ngày (Đã hư hỏng)",
     "quality_assessment": "Mô quả nhũn chảy nước và xuất hiện lớp lông tơ nấm mốc màu xám tro (Botrytis cinerea).",
     "recommendation": "Cần loại bỏ cả các quả nằm sát cạnh vì sợi nấm mốc xám lan truyền rất nhanh giữa các quả dâu tây."
+  },
+    "fresh_tomato": {
+    "vi_name": "Cà Chua Tươi (Fresh Tomato)",
+    "fruit_vi": "Quả Cà Chua",
+    "status": "fresh",
+    "status_badge": "ĐẠT CHUẨN TƯƠI (SAFE)",
+    "calories_per_100g": "18 kcal",
+    "vitamins": "Lycopene, Vitamin C, Vitamin K, Kali & Beta-carotene",
+    "storage_temp": "10°C – 13°C (Tránh nhiệt độ quá thấp làm bở thịt quả)",
+    "shelf_life": "5 – 7 ngày ở nơi thoáng mát",
+    "quality_assessment": "Vỏ đỏ bóng căng mọng, đài cuống xanh tươi, không có vết nứt vỏ hay đốm thối đen.",
+    "recommendation": "Đạt chuẩn phân phối. Nên bảo quản ở ngăn mát vừa phải để giữ nguyên hương vị và chất chống oxy hóa Lycopene."
+  },
+  "rotten_tomato": {
+    "vi_name": "Cà Chua Hỏng / Thối Nhũn (Rotten Tomato)",
+    "fruit_vi": "Quả Cà Chua",
+    "status": "rotten",
+    "status_badge": "CẢNH BÁO HỎNG (REJECT)",
+    "calories_per_100g": "Không sử dụng",
+    "vitamins": "Đã phân hủy & nhiễm vi khuẩn",
+    "storage_temp": "Cần cách ly ngay",
+    "shelf_life": "0 ngày (Đã hư hỏng)",
+    "quality_assessment": "Mô quả bị chảy nước, nứt vỏ, xuất hiện vùng thối nhũn thâm đen hoặc nấm mốc trắng.",
+    "recommendation": "Loại bỏ ngay khỏi khay chứa vì dịch quả thối rỉ ra sẽ làm lây nhiễm vi khuẩn sang các quả lành bên cạnh."
+  },
+  "fresh_capsicum": {
+    "vi_name": "Ớt Chuông Tươi (Fresh Capsicum)",
+    "fruit_vi": "Quả Ớt Chuông",
+    "status": "fresh",
+    "status_badge": "ĐẠT CHUẨN TƯƠI (SAFE)",
+    "calories_per_100g": "26 kcal",
+    "vitamins": "Vitamin C (rất cao), Vitamin A, Vitamin B6 & Lutein",
+    "storage_temp": "7°C – 10°C (Độ ẩm 90% – 95%)",
+    "shelf_life": "1 – 2 tuần trong túi đục lỗ ngăn mát",
+    "quality_assessment": "Vỏ dày giòn, bề mặt căng bóng đồng nhất (đỏ/vàng/xanh), cuống cứng tươi, không bị nhăn héo.",
+    "recommendation": "Đạt chuẩn thương phẩm. Giữ khô ráo bề mặt trước khi đưa vào bảo quản lạnh để tránh đọng nước gây thối cuống."
+  },
+  "rotten_capsicum": {
+    "vi_name": "Ớt Chuông Hỏng / Thối Nhũn (Rotten Capsicum)",
+    "fruit_vi": "Quả Ớt Chuông",
+    "status": "rotten",
+    "status_badge": "CẢNH BÁO HỎNG (REJECT)",
+    "calories_per_100g": "Không sử dụng",
+    "vitamins": "Đã suy thoái & nhiễm nấm",
+    "storage_temp": "Cần cách ly ngay",
+    "shelf_life": "0 ngày (Đã hư hỏng)",
+    "quality_assessment": "Vỏ nhăn nheo mất nước, xuất hiện các vết lõm mềm úng nước, sẫm màu hoặc mốc đen bên trong đài cuống.",
+    "recommendation": "Loại bỏ ngay khỏi lô hàng, tránh cắt phần lành để sử dụng vì bào tử nấm dễ phát triển trong khoang rỗng bên trong quả."
+  },
+  "fresh_cucumber": {
+    "vi_name": "Dưa Chuột Tươi (Fresh Cucumber)",
+    "fruit_vi": "Quả Dưa Chuột",
+    "status": "fresh",
+    "status_badge": "ĐẠT CHUẨN TƯƠI (SAFE)",
+    "calories_per_100g": "15 kcal",
+    "vitamins": "Vitamin K, Vitamin C, Kali, Magie & Hàm lượng nước cao (95%)",
+    "storage_temp": "10°C – 12°C (Tránh để gần táo/chuối)",
+    "shelf_life": "5 – 10 ngày ở nhiệt độ mát",
+    "quality_assessment": "Thân quả thẳng chắc, màu xanh tươi tự nhiên, lớp vỏ cứng giòn, không bị ố vàng hay mềm đầu.",
+    "recommendation": "Đạt chuẩn bán lẻ. Bảo quản tách biệt với hoa quả sinh khí Ethylene (táo, chuối, cà chua) để tránh dưa bị vàng vỏ và nhanh mềm."
+  },
+  "rotten_cucumber": {
+    "vi_name": "Dưa Chuột Hỏng / Úng Nhũn (Rotten Cucumber)",
+    "fruit_vi": "Quả Dưa Chuột",
+    "status": "rotten",
+    "status_badge": "CẢNH BÁO HỎNG (REJECT)",
+    "calories_per_100g": "Không sử dụng",
+    "vitamins": "Đã phân hủy cấu trúc",
+    "storage_temp": "Cần tiêu hủy ngay",
+    "shelf_life": "0 ngày (Đã hư hỏng)",
+    "quality_assessment": "Vỏ ngả vàng hoặc sẫm màu, mô thịt bị úng nhũn rỉ nhớt ở hai đầu quả, có mùi chua lên men hoặc mốc trắng.",
+    "recommendation": "Loại bỏ ngay lập tức, không sử dụng và vệ sinh khay đựng để tránh vi khuẩn thối nhũn lây sang lô hàng mới."
   }
 }
