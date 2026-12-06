@@ -54,65 +54,6 @@ CLASSES = [
     "rotten_orange",
 ]
 
-
-def generate_sample_fruit_images() -> None:
-    """Tạo 6 ảnh mẫu minh họa có đặc trưng màu sắc/đốm hỏng rõ rệt trong `app/static/samples/`."""
-    SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
-    specs = [
-        ("fresh_apple.png", (225, 45, 55), False, "circle"),
-        ("rotten_apple.png", (125, 55, 45), True, "circle"),
-        ("fresh_banana.png", (245, 215, 50), False, "banana"),
-        ("rotten_banana.png", (95, 75, 35), True, "banana"),
-        ("fresh_orange.png", (250, 145, 25), False, "circle"),
-        ("rotten_orange.png", (130, 110, 65), True, "circle"),
-    ]
-
-    for filename, base_rgb, is_rotten, shape_kind in specs:
-        img = Image.new("RGB", (224, 224), (248, 250, 252))
-        draw = ImageDraw.Draw(img)
-
-        if shape_kind == "circle":
-            draw.ellipse([36, 40, 188, 192], fill=base_rgb, outline=(60, 60, 60), width=2)
-            draw.rectangle([108, 20, 116, 44], fill=(90, 60, 30))
-        else:
-            draw.pieslice([24, 30, 200, 195], start=20, end=165, fill=base_rgb, outline=(60, 60, 60), width=2)
-
-        if is_rotten:
-            spots = [(75, 85, 108, 115), (125, 110, 160, 145), (90, 135, 122, 165)]
-            for x1, y1, x2, y2 in spots:
-                draw.ellipse([x1, y1, x2, y2], fill=(42, 32, 25))
-                draw.ellipse([x1 + 6, y1 + 6, x2 - 6, y2 - 6], fill=(85, 105, 75))
-        else:
-            draw.ellipse([65, 65, 95, 90], fill=(255, 255, 255))
-
-        img.save(SAMPLES_DIR / filename)
-
-    print(f"[OK] Đã khởi tạo 6 ảnh mẫu tại: {SAMPLES_DIR}")
-
-
-def _load_sample_batch() -> tuple[torch.Tensor, torch.Tensor]:
-    """Đọc 6 ảnh mẫu thành Tensor chuẩn hóa ImageNet (6, 3, 224, 224)."""
-    class_to_idx = {c: i for i, c in enumerate(CLASSES)}
-    tfm = transforms.Compose(
-        [
-            transforms.Resize((224, 224)),
-            transforms.ToTensor(),
-            transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
-        ]
-    )
-    sample_tensors, sample_labels = [], []
-    for cls_name in CLASSES:
-        fp = SAMPLES_DIR / f"{cls_name}.png"
-        if fp.exists():
-            img = Image.open(fp).convert("RGB")
-            sample_tensors.append(tfm(img))
-            sample_labels.append(class_to_idx[cls_name])
-
-    batch_x = torch.stack(sample_tensors) if sample_tensors else torch.randn(len(CLASSES), 3, 224, 224)
-    batch_y = torch.tensor(sample_labels, dtype=torch.long)
-    return batch_x, batch_y
-
-
 def init_demo_checkpoints_if_missing() -> None:
     """
     Khởi tạo và hiệu chuẩn nhanh (Fast Calibration) bộ 3 mô hình trên 6 ảnh mẫu
@@ -345,7 +286,6 @@ def init_demo_report_figures_if_missing() -> None:
 
 
 if __name__ == "__main__":
-    generate_sample_fruit_images()
     init_demo_checkpoints_if_missing()
     init_demo_report_figures_if_missing()
     print("\n[HOÀN TẤT] Bạn có thể chạy Web App ngay bằng lệnh:")

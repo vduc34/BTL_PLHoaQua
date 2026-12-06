@@ -156,12 +156,52 @@ class FruitInferenceRegistry:
 
         return self.get_models_status()
 
+    def _build_supported_fruits_summary(self, class_names: List[str]) -> List[Dict[str, Any]]:
+        """Tổng hợp danh sách các loại quả đang được mô hình hỗ trợ kèm tên tiếng Việt."""
+        fruit_emoji_map = {
+            "apple": "🍎",
+            "banana": "🍌",
+            "orange": "🍊",
+            "tomato": "🍅",
+            "capsicum": "🫑",
+            "cucumber": "🥒",
+            "mango": "🥭",
+            "strawberry": "🍓",
+            "grape": "🍇",
+            "guava": "🍐",
+            "pomegranate": "🫐",
+            "potato": "🥔",
+        }
+        grouped: Dict[str, Dict[str, Any]] = {}
+        for cls in class_names:
+            if "_" not in cls:
+                continue
+            status, fruit_key = cls.split("_", 1)
+            if fruit_key not in grouped:
+                info = self._get_domain_info(cls)
+                grouped[fruit_key] = {
+                    "fruit_key": fruit_key,
+                    "fruit_vi": info.get("fruit_vi", fruit_key.title()),
+                    "emoji": fruit_emoji_map.get(fruit_key, "🍏"),
+                    "has_fresh": False,
+                    "has_rotten": False,
+                }
+            if status == "fresh":
+                grouped[fruit_key]["has_fresh"] = True
+            elif status == "rotten":
+                grouped[fruit_key]["has_rotten"] = True
+        return list(grouped.values())
+
     def get_models_status(self) -> Dict[str, Any]:
         """Trả về thông tin trạng thái của cả 3 mô hình cho giao diện Dashboard."""
+        default_meta = self.metadata.get("efficientnet_b0") or next(iter(self.metadata.values()), {})
+        class_names = default_meta.get("class_names", DEFAULT_CLASSES)
         return {
             "device": str(self.device),
             "models": self.metadata,
             "default_arch": "efficientnet_b0",
+            "supported_fruits": self._build_supported_fruits_summary(class_names),
+            "num_classes": len(class_names),
         }
 
     def _get_domain_info(self, class_label: str) -> Dict[str, Any]:

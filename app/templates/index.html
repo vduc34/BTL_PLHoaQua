@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FruitAI Inspector — Hệ Thống Phân Loại & Kiểm Định Chất Lượng Hoa Quả (Grad-CAM XAI)</title>
-  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=2.1" />
 </head>
 <body>
   <!-- HEADER / TOPBAR -->
@@ -40,6 +40,9 @@
   <main class="container">
     <!-- TRẠNG THÁI 3 MÔ HÌNH TRONG THƯ MỤC MODELS/ -->
     <section class="model-status-strip" id="modelStatusStrip"></section>
+
+    <!-- DANH SÁCH CÁC LOẠI QUẢ HIỆN CÓ THỂ KIỂM ĐỊNH -->
+    <section class="supported-fruits-bar" id="supportedFruitsBar"></section>
 
     <!-- ==================================================================== -->
     <!-- TAB 1: KIỂM ĐỊNH ĐƠN ẢNH & GIẢI THÍCH GRAD-CAM                       -->
@@ -279,6 +282,6 @@
     </section>
   </main>
 
-  <script src="/static/js/app.js"></script>
+  <script src="/static/js/app.js?v=2.1"></script>
 </body>
 </html>

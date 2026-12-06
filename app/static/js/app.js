@@ -114,6 +114,48 @@ function renderModelStatusStrip(statusData) {
     `;
     strip.appendChild(chip);
   });
+
+  renderSupportedFruits(statusData);
+}
+
+function renderSupportedFruits(statusData) {
+  const bar = document.getElementById("supportedFruitsBar");
+  if (!bar) return;
+  const fruits = statusData.supported_fruits || [];
+  const numClasses = statusData.num_classes || fruits.length * 2;
+
+  if (!fruits.length) {
+    bar.innerHTML = "";
+    return;
+  }
+
+  const pillsHtml = fruits
+    .map((f) => {
+      const states = [
+        f.has_fresh ? "Tươi" : null,
+        f.has_rotten ? "Hỏng" : null,
+      ]
+        .filter(Boolean)
+        .join(" / ");
+      return `
+        <span class="fruit-pill" title="Hỗ trợ nhận diện: ${f.fruit_vi} (${states})">
+          <span class="fruit-emoji">${f.emoji}</span>
+          <span>${f.fruit_vi.replace("Quả ", "")}</span>
+          <small>${states}</small>
+        </span>
+      `;
+    })
+    .join("");
+
+  bar.innerHTML = `
+    <div class="supported-fruits-header">
+      <span class="supported-title">🍏 Phạm vi kiểm định hiện tại: <strong>${fruits.length} loại quả (${numClasses} lớp)</strong></span>
+      <span class="supported-note">Phân loại đồng thời tên quả & trạng thái Tươi / Hỏng</span>
+    </div>
+    <div class="supported-fruits-list">
+      ${pillsHtml}
+    </div>
+  `;
 }
 
 async function fetchSampleImages() {
